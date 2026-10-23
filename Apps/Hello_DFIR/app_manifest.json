@@ -1,0 +1,9 @@
+{
+    "app_name": "Hello DFIR",
+    "description": "A simulated CLI application to verify the dashboard is launching and passing arguments correctly.",
+    "version": "1.0",
+    "entry_point": "hello_dfir.py",
+    "venv_python": "system",
+    "is_cli": true,
+    "icon": ""
+}

@@ -1,4 +1,4 @@
-# DFIR_Dashboard
+# DFIR Dashboard
 
 A modern, glassmorphic application launcher designed specifically for Digital Forensics and Incident Response (DFIR) professionals. 
 
@@ -74,17 +74,17 @@ Example 3: A Standalone Windows Binary
 ```
 
 ## 🛠️ Installation & Requirements
-* 1. Clone the repository.
-* 2. Install the launcher requirements: `pip install customtkinter pillow`
-* 3. Create an Apps folder in the root directory.
-* 4. Run python DFIR_Dashboard.py.
+### 1. Clone the repository.
+### 2. Install the launcher requirements: `pip install customtkinter pillow`
+### 3. Create an Apps folder in the root directory.
+### 4. Run python DFIR_Dashboard.py.
 
 ## 🧪 Testing the Setup
 
 This repository comes with a pre-configured dummy app called **Hello DFIR** to verify your setup. 
 
-* 1. Launch `DFIR_Dashboard.py`. 
-* 2. You will see the **Hello DFIR** card in the grid. Click **Launch**.
-* 3. A separate Command Prompt will appear displaying the tool's `-h` menu.
-* 4. When prompted, type `--target "C:\mock_evidence.bin"` and press Enter.
-* 5. The script will simulate an artifact analysis and keep the window open so you can read the output.
+1. Launch `DFIR_Dashboard.py`. 
+2. You will see the **Hello DFIR** card in the grid. Click **Launch**.
+3. A separate Command Prompt will appear displaying the tool's `-h` menu.
+4. When prompted, type `--target "C:\mock_evidence.bin"` and press Enter.
+5. The script will simulate an artifact analysis and keep the window open so you can read the output.

@@ -1,0 +1,8 @@
+{
+    "app_name": "Hash Ripper",
+    "description": "A high-speed, thread-optimized forensic hashing utility built for maximum throughput. MD5 and SHA256. Hash verification with Graykey or Cellebrite report.",
+    "version": "1.0",
+    "entry_point": "hash_ripper.py",
+    "venv_python": ".venv/Scripts/python.exe",
+    "icon": "hash_ripper.png"
+}
