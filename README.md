@@ -41,12 +41,12 @@ Place an app_manifest.json inside each app's folder to tell the dashboard how to
 Example 1: A Python GUI Tool
 ```JSON
 {
-    "app_name": "Hash GUI",
-    "description": "Rapidly calculate and verify file hashes.",
+    "app_name": "Hash Ripper",
+    "description": "A high-speed, thread-optimized forensic hashing utility built for maximum throughput. MD5 and SHA256. Hash verification with a vendor report.",
     "version": "1.0",
-    "entry_point": "main.py",
+    "entry_point": "hash_ripper.py",
     "venv_python": ".venv/Scripts/python.exe",
-    "icon": "icon.png"
+    "icon": "hash_ripper.png"
 }
 ```
 
