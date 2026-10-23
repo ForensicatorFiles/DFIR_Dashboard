@@ -74,10 +74,10 @@ Example 3: A Standalone Windows Binary
 ```
 
 ## 🛠️ Installation & Requirements
-### 1. Clone the repository.
-### 2. Install the launcher requirements: `pip install customtkinter pillow`
-### 3. Create an Apps folder in the root directory.
-### 4. Run python DFIR_Dashboard.py.
+ 1. Clone the repository.
+ 2. Install the launcher requirements: `pip install customtkinter pillow`
+ 3. Create an Apps folder in the root directory.
+ 4. Run python DFIR_Dashboard.py.
 
 ## 🧪 Testing the Setup
 
