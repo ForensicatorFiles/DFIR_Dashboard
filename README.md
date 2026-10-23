@@ -1,16 +1,18 @@
 # DFIR Dashboard
 
-A modern, glassmorphic application launcher designed specifically for Digital Forensics and Incident Response (DFIR) professionals. 
+A modern, CustomTkinter-based application launcher for DFIR professionals to manage isolated Python scripts, virtual environments, and standalone forensic binaries from a single centralized hub.
 
-DFIR Dashboard acts as a centralized hub for all your custom Python scripts and standalone forensic executables (like Eric Zimmerman tools). It dynamically discovers apps, aggressively manages isolated Python virtual environments to prevent dependency bleeding, and seamlessly bridges the gap between GUI tools and Command Line Utilities.
+DFIR Dashboard acts as an "App Store" for your forensic toolkit. It dynamically discovers apps, automatically sorts them into category tabs, aggressively manages isolated Python virtual environments to prevent dependency bleeding, and seamlessly bridges the gap between background GUI tools and interactive Command Line utilities.
 
-## 🚀 Features
+## 🚀 Core Features
 
-*   **Plug-and-Play Discovery:** Drop a new tool's folder into the `Apps/` directory with an `app_manifest.json`, and it instantly appears in the dashboard. No hardcoded menus.
-*   **Virtual Environment Isolation:** Automatically locates and uses the specific `.venv` for Python tools, stripping out parent environment variables so dependencies never conflict.
+*   **Live Search & Filtering:** Instantly filter your tools across all categories by name or description using the persistent top search bar.
+*   **Dynamic Category Tabs:** Automatically generates and alphabetically sorts tabs based on the `"category"` defined in your app manifests.
+*   **Recent History Tracking:** Remembers the last 6 tools you launched and pins them to a dedicated "Recent" tab at the front of the dashboard.
+*   **Plug-and-Play Discovery:** Drop a new tool's folder into the `Apps/` directory with an `app_manifest.json`, and it instantly appears in the dashboard.
+*   **Virtual Environment Isolation:** Automatically locates and uses the specific `.venv` for Python tools, stripping out parent environment variables so package dependencies never conflict.
 *   **Smart CLI Handling:** For command-line tools, the dashboard spawns a distinct `cmd.exe` window, runs the tool's `-h` menu, prompts for your arguments, executes, and pauses so you can read the output.
 *   **Executable (.exe) Support:** Natively supports wrapping standard Windows binaries (like `PECmd.exe` or `MFTECmd.exe`).
-*   **Modern UI:** Built on `CustomTkinter` with a dark-mode, glassmorphic aesthetic.
 
 ## 📂 Directory Structure
 
@@ -19,13 +21,14 @@ The dashboard relies on a strict directory structure to discover and launch apps
 ```text
 DFIR_Dashboard/
 │── DFIR_Dashboard.py
+│── recent_apps.json          <-- Auto-generated history file
 └── Apps/
-    ├── Custom_Python_GUI/
+    ├── Hash_GUI/
     │   ├── app_manifest.json
-    │   ├── main.py
+    │   ├── Hash_GUI_v3.py
     │   ├── icon.png
     │   └── .venv/
-    ├── Custom_Python_CLI/
+    ├── Directory_Compare/
     │   ├── app_manifest.json
     │   ├── compare.py
     │   └── .venv/
@@ -35,26 +38,29 @@ DFIR_Dashboard/
         └── pecmd_icon.png
 ```
 
-## ⚙️ Configuration (app_manifest.json)
-Place an app_manifest.json inside each app's folder to tell the dashboard how to run it.
+## ⚙️ Configuration (`app_manifest.json`)
 
-Example 1: A Python GUI Tool
-```JSON
+Place an `app_manifest.json` inside each app's folder to tell the dashboard how to run and categorize it.
+
+**Example 1: A Python GUI Tool (e.g., Hash_GUI)**
+```json
 {
     "app_name": "Hash Ripper",
-    "description": "A high-speed, thread-optimized forensic hashing utility built for maximum throughput. MD5 and SHA256. Hash verification with a vendor report.",
-    "version": "1.0",
+    "description": "Rapidly calculate and verify file hashes with PDF report comparison.",
+    "category": "Utilities",
+    "version": "3.0",
     "entry_point": "hash_ripper.py",
     "venv_python": ".venv/Scripts/python.exe",
-    "icon": "hash_ripper.png"
+    "icon": "icon.png"
 }
 ```
 
-Example 2: A Python CLI Tool
-```JSON
+**Example 2: A Python CLI Tool**
+```json
 {
     "app_name": "File Compare",
     "description": "Compare local and network directories.",
+    "category": "Parsing",
     "entry_point": "compare.py",
     "venv_python": "system",
     "is_cli": true,
@@ -62,29 +68,24 @@ Example 2: A Python CLI Tool
 }
 ```
 
-Example 3: A Standalone Windows Binary
-```JSON
+**Example 3: A Standalone Windows Binary**
+```json
 {
     "app_name": "Prefetch Explorer",
     "description": "Eric Zimmerman's PECmd utility.",
+    "category": "Artifact Extraction",
     "entry_point": "PECmd.exe",
     "is_cli": true,
     "icon": "pecmd_icon.png"
 }
 ```
 
-## 🛠️ Installation & Requirements
- 1. Clone the repository.
- 2. Install the launcher requirements: `pip install customtkinter pillow`
- 3. Create an Apps folder in the root directory.
- 4. Run python DFIR_Dashboard.py.
+## 🛠️ Installation & Usage
 
-## 🧪 Testing the Setup
-
-This repository comes with a pre-configured dummy app called **Hello DFIR** to verify your setup. 
-
-1. Launch `DFIR_Dashboard.py`. 
-2. You will see the **Hello DFIR** card in the grid. Click **Launch**.
-3. A separate Command Prompt will appear displaying the tool's `-h` menu.
-4. When prompted, type `--target "C:\mock_evidence.bin"` and press Enter.
-5. The script will simulate an artifact analysis and keep the window open so you can read the output.
+1. Clone or download this repository.
+2. Install the required UI dependencies:
+   ```cmd
+   pip install customtkinter pillow
+   ```
+3. Create an `Apps` folder in the root directory and drop your tool folders inside.
+4. Run `python DFIR_Dashboard.py`.
