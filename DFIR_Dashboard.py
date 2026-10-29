@@ -279,5 +279,18 @@ class DFIRDashboard(ctk.CTk):
             print(f"Failed to launch {manifest.get('app_name')}: {e}")
 
 if __name__ == "__main__":
+    # Change the terminal window title (Windows specific)
+    if os.name == 'nt':
+        os.system("title DFIR Dashboard - Core Process")
+        
+    # Print a visible warning banner to the background console
+    print("\n" + "="*55)
+    print(" "*15 + "DFIR DASHBOARD ACTIVE")
+    print("="*55)
+    print("[!] The dashboard GUI is currently running.")
+    print("[!] Do NOT close this window. Closing it will kill the app.")
+    print("[*] Waiting for app launches...\n")
+
+    # Launch the GUI
     app = DFIRDashboard()
     app.mainloop()
